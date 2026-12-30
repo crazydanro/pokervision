@@ -23,7 +23,10 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm package:win
-      - run: pnpm test:e2e screenshots
+      - name: Drive the packaged app
+        run: pnpm test:e2e screenshots
+        env:
+          POKERVISION_EXE: apps/desktop/release/win-unpacked/PokerVision.exe
       - uses: actions/upload-artifact@v4
         if: always()
         with:

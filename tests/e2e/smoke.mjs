@@ -1,6 +1,7 @@
 /**
  * Starts the built app against synthetic files and walks through it.
  * Usage: pnpm build && pnpm test:e2e [screenshot directory]
+ * Set POKERVISION_EXE to test a packaged app instead of the build output.
  */
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
@@ -15,6 +16,7 @@ const desktop = join(root, 'apps/desktop');
 const require = createRequire(join(desktop, 'package.json'));
 const { _electron } = require('playwright');
 const shots = process.argv[2];
+const packaged = process.env.POKERVISION_EXE && resolve(process.env.POKERVISION_EXE);
 const dir = mkdtempSync(join(tmpdir(), 'pokervision-e2e-'));
 const history = join(dir, 'HandHistory');
 mkdirSync(history);
@@ -33,8 +35,8 @@ for (const f of ['cash.txt', 'tournament.txt', 'zoom-run-twice.txt', 'malformed.
 }
 
 const app = await _electron.launch({
-  executablePath: require('electron'),
-  args: [...(process.platform === 'linux' ? ['--no-sandbox'] : []), `--user-data-dir=${join(dir, 'data')}`, desktop],
+  executablePath: packaged || require('electron'),
+  args: [...(process.platform === 'linux' ? ['--no-sandbox'] : []), `--user-data-dir=${join(dir, 'data')}`, ...(packaged ? [] : [desktop])],
 });
 const page = await app.firstWindow();
 page.setDefaultTimeout(8_000);
