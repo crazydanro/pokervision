@@ -83,6 +83,7 @@ export const LOCKED_METHODS: ReadonlySet<ApiMethod> = new Set<ApiMethod>([
   'listCashGames',
   'analyze',
   'cashResults',
+  'listErrors', // carries the original text of hands
 ]);
 
 export type AppEvent = 'status' | 'data';

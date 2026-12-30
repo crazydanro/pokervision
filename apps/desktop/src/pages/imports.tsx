@@ -21,11 +21,11 @@ export function Imports() {
   const [page, setPage] = useState(0);
   const [errorPage, setErrorPage] = useState(0);
   const jobs = useQuery({ queryKey: ['imports', 'jobs', page], queryFn: () => api.listJobs({ page, pageSize: PAGE }), placeholderData: keepPreviousData });
-  const errors = useQuery({ queryKey: ['imports', 'errors', errorPage], queryFn: () => api.listErrors({ page: errorPage, pageSize: PAGE }), placeholderData: keepPreviousData });
+  const closed = status?.pokerStars === 'stopped';
+  const errors = useQuery({ queryKey: ['data', 'errors', errorPage, status?.imports.errors], queryFn: () => api.listErrors({ page: errorPage, pageSize: PAGE }), enabled: closed });
   const run = useAction(() => api.importNow());
   const logs = useAction(() => api.openLogs());
   const queued = status?.imports.queued ?? 0;
-  const closed = status?.pokerStars === 'stopped';
 
   return (
     <>
@@ -39,7 +39,7 @@ export function Imports() {
         </p>
       )}
       <div className="space-y-4">
-        {errors.data && errors.data.total > 0 && (
+        {closed && errors.data && errors.data.total > 0 && (
           <Panel title={`Hands that could not be read (${errors.data.total})`} flush>
             <ul className="divide-y">
               {errors.data.rows.map((e) => (
