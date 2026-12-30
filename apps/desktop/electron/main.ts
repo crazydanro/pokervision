@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { autoBackup, DatabaseCorruptError, latestBackup, loadSettings, openDatabase, rebuildParticipations, rebuildSessions, restoreDatabase, type DatabaseLocation, type Db } from '@pokervision/database';
-import { ImportService, listProcesses, ProcessMonitor } from '@pokervision/import-pipeline';
-import { app, BrowserWindow, dialog, ipcMain, Menu, session } from 'electron';
+import { ImportService, listProcesses, ProcessMonitor, type Logger } from '@pokervision/import-pipeline';
+import { app, BrowserWindow, dialog, ipcMain, Menu, Notification, session } from 'electron';
 import { createApi } from './api';
 import type { AppEvent } from './contract';
 import { createLogger } from './logger';
@@ -39,6 +39,22 @@ function blockNetwork(): void {
   session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
 }
 
+/**
+ * PokerStars warns players who have a tool with analysis features open next to it,
+ * even when those features are disabled. Locking is therefore not enough: PokerVision
+ * has to be closed. See docs/compliance.md.
+ */
+function leaveForPokerStars(log: Logger): void {
+  log.info('PokerStars is running; PokerVision closes');
+  if (Notification.isSupported()) {
+    new Notification({ title: 'PokerVision is closed', body: 'It cannot be open together with PokerStars. Start it again after you close PokerStars.' }).show();
+  }
+  // Leaves time for the notification to be handed to Windows.
+  setTimeout(() => app.quit(), 300);
+  // Stored hands are safe at any point, so a slow shutdown is cut short.
+  setTimeout(() => app.exit(), 5_000);
+}
+
 /** Opens the database. When it is damaged, offers the latest backup instead of starting empty. */
 function openOrRecover(location: DatabaseLocation): Db | null {
   try {
@@ -68,6 +84,8 @@ async function main(): Promise<void> {
   process.on('unhandledRejection', (error) => log.error(`Unexpected: ${error instanceof Error ? error.stack : String(error)}`));
   log.info(`PokerVision ${app.getVersion()} started`);
 
+  if ((await new ProcessMonitor(listProcesses, () => {}).check()) === 'running') return leaveForPokerStars(log);
+
   const location: DatabaseLocation = {
     file: join(data, 'pokervision.sqlite'),
     migrationsDir: join(import.meta.dirname, '../migrations'),
@@ -96,7 +114,8 @@ async function main(): Promise<void> {
   };
 
   const monitor = new ProcessMonitor(listProcesses, (state) => {
-    log.info({ running: 'PokerStars is running; imports and analysis are paused', stopped: 'PokerStars is closed', unknown: 'PokerStars status is unknown; imports and analysis are paused' }[state]);
+    if (state === 'running') leaveForPokerStars(log);
+    else log.info(state === 'stopped' ? 'PokerStars is closed' : 'PokerStars status is unknown; imports and analysis are paused');
     if (state === 'stopped') {
       if (regroupPending) regroup();
       imports.process();
@@ -158,6 +177,9 @@ async function main(): Promise<void> {
 // Requests made by Chromium itself do not pass through the filter in blockNetwork, so no host name resolves either.
 app.commandLine.appendSwitch('host-resolver-rules', 'MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1');
 app.commandLine.appendSwitch('disable-component-update');
+// A system proxy would resolve names on its own, so it is replaced by an address where nothing listens.
+app.commandLine.appendSwitch('proxy-server', 'http://127.0.0.1:9');
+app.commandLine.appendSwitch('proxy-bypass-list', 'localhost;127.0.0.1');
 app.setAppUserModelId('app.pokervision.desktop');
 if (!app.requestSingleInstanceLock()) app.quit();
 else {

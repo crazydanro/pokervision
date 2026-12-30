@@ -13,7 +13,7 @@ PokerVision is not affiliated with or endorsed by PokerStars.
 - Shows your results and playing statistics by position and stakes.
 - Backs up and restores its database.
 
-While PokerStars is open, hands and statistics are locked. See [docs/compliance.md](docs/compliance.md) for why.
+**Do not have PokerVision open together with PokerStars.** PokerVision closes itself when PokerStars opens and does not start while it runs. See [docs/compliance.md](docs/compliance.md) for why.
 
 ## Install
 
@@ -23,7 +23,7 @@ Then:
 
 1. In PokerStars, open Settings, Playing History, Hand History, and turn on Save My Hand History.
 2. In PokerVision, open Settings and choose that folder, or use Find automatically.
-3. Close PokerStars. Your hands are imported.
+3. Close PokerVision before you play. Start it again after you close PokerStars. Everything saved in between is imported.
 
 ## Develop
 

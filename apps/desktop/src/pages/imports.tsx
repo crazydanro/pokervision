@@ -35,7 +35,7 @@ export function Imports() {
       </PageHeader>
       {queued > 0 && (
         <p className="mb-4 text-muted-foreground">
-          {plural(queued, 'file')} waiting. {!closed ? 'They are imported after PokerStars closes.' : status?.settings.autoImport ? '' : 'Automatic imports are off, so choose Import now.'}
+          {plural(queued, 'file')} waiting. {!closed ? 'They are imported once PokerStars is known to be closed.' : status?.settings.autoImport ? '' : 'Automatic imports are off, so choose Import now.'}
         </p>
       )}
       <div className="space-y-4">

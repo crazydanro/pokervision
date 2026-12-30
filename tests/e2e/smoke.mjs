@@ -34,16 +34,21 @@ for (const f of ['cash.txt', 'tournament.txt', 'zoom-run-twice.txt', 'malformed.
   utimesSync(join(history, f), 1, 1);
 }
 
-const app = await _electron.launch({
+const launch = () => _electron.launch({
   executablePath: packaged || require('electron'),
   args: [...(process.platform === 'linux' ? ['--no-sandbox'] : []), `--user-data-dir=${join(dir, 'data')}`, ...(packaged ? [] : [desktop])],
 });
-const page = await app.firstWindow();
-page.setDefaultTimeout(8_000);
+let app, page;
 const problems = [];
-page.on('pageerror', (e) => problems.push(e.message));
-page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
-await page.setViewportSize({ width: 1320, height: 860 });
+async function open() {
+  app = await launch();
+  page = await app.firstWindow();
+  page.setDefaultTimeout(8_000);
+  page.on('pageerror', (e) => problems.push(e.message));
+  page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
+  await page.setViewportSize({ width: 1320, height: 860 });
+}
+await open();
 const shot = async (name) => shots && (mkdirSync(shots, { recursive: true }), await page.screenshot({ path: join(shots, `${name}.png`) }));
 const nav = (name) => page.getByRole('navigation').getByRole('link', { name }).click();
 const heading = (name) => page.getByRole('heading', { name, level: 1 }).waitFor();
@@ -111,21 +116,27 @@ try {
   await page.getByText('Hands that could not be read (4)').waitFor();
   await shot('10-imports');
 
-  // A harmless process with the PokerStars name must lock the app; the main process must refuse too.
+  // A harmless process with the PokerStars name must close the app, and keep it from starting.
   // It is a copy of the Node.js executable that only waits.
   const fakeName = join(dir, 'PokerStars.exe');
   copyFileSync(process.execPath, fakeName);
   chmodSync(fakeName, 0o755);
+  const closed = app.waitForEvent('close', { timeout: 20_000 });
   fake = spawn(fakeName, ['-e', 'setTimeout(() => {}, 120000)']);
-  await page.getByText('PokerStars is open').waitFor({ timeout: 20_000 });
-  await nav('Analysis');
-  await page.getByText('Locked while PokerStars is open').waitFor();
-  await shot('11-locked');
-  const refused = await page.evaluate(() => window.pokervisionIpc.invoke('listHands', [{}]).then(() => 'allowed', (e) => e.message));
-  assert.match(refused, /Locked while PokerStars is running/);
+  await closed;
   place('later.txt', cashHands({ count: 5, startAt: day + 40 * 86_400_000, table: 'Later', firstId: 260_000_000_000 }));
-  await page.getByText('1 file waiting').waitFor();
+  const second = await launch().catch(() => null);
+  if (second) {
+    const opened = await second.firstWindow({ timeout: 6_000 }).then(() => true, () => false);
+    await second.close().catch(() => {});
+    assert.equal(opened, false, 'The app must not open while PokerStars is running');
+  }
+  const gone = new Promise((done) => fake.once('exit', done));
   fake.kill();
+  await gone;
+
+  // Hands saved while the app was closed are picked up at the next start.
+  await open();
   await page.getByText('Up to date').waitFor({ timeout: 30_000 });
   await nav('Hands');
   await page.getByRole('cell', { name: 'Later' }).first().waitFor();
@@ -140,6 +151,6 @@ try {
   throw error;
 } finally {
   fake?.kill();
-  await app.close();
+  await app.close().catch(() => {});
   rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 });
 }

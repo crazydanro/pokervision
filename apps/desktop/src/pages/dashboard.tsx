@@ -24,7 +24,7 @@ export function Dashboard() {
           <Empty title={ready ? 'No hands imported yet' : 'Choose your hand history folder'}>
             <p>
               {ready
-                ? 'Play on PokerStars as usual. Your hands appear here after you close it.'
+                ? 'Close PokerVision, play on PokerStars as usual, then close PokerStars and start PokerVision again. Your hands are imported by themselves.'
                 : 'PokerVision reads the hand histories PokerStars saves on this computer. Tell it where they are to get started.'}
             </p>
             <Button asChild className="mt-4">

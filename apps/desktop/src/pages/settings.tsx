@@ -79,7 +79,7 @@ function Folder({ settings, watchError }: { settings: AppSettings; watchError: s
           In PokerStars, open Settings, then Playing History, then Hand History, and turn on Save My Hand History. The folder is shown on the same page. To get final tournament results more reliably, also turn on saving of tournament summaries and choose a folder above both.
         </p>
       </div>
-      <p className="mt-3 text-[13px] text-muted-foreground">Files are only read, and only while PokerStars is closed. PokerVision never changes, moves or deletes them.</p>
+      <p className="mt-3 text-[13px] text-muted-foreground">PokerVision closes itself when PokerStars opens, so start it after you play. It only reads your files. It never changes, moves or deletes them.</p>
     </Panel>
   );
 }
@@ -108,7 +108,7 @@ function Preferences({ settings, locked }: { settings: AppSettings; locked: bool
   return (
     <Panel title="Imports and sessions">
       <div className="divide-y">
-        <Row title="Import automatically" note="New files are imported each time PokerStars closes.">
+        <Row title="Import automatically" note="New files are imported when PokerVision starts, and while it is open.">
           <Switch aria-label="Import automatically" checked={settings.autoImport} onCheckedChange={(autoImport) => save.run({ autoImport })} />
         </Row>
         <Row title="Session break" note={validGap ? 'A new session starts after this many minutes without a hand. Changing it regroups all sessions and keeps your manual edits.' : 'Enter a whole number from 5 to 720.'}>

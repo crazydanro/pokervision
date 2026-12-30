@@ -15,7 +15,7 @@ const NAV = [
   { to: '/imports', label: 'Imports', icon: FolderInput },
   { to: '/settings', label: 'Settings', icon: Settings2 },
 ];
-/** Pages without hand data stay available while PokerStars is running. */
+/** Pages without hand data stay available until PokerStars is known to be closed. */
 const ALWAYS_OPEN = ['/imports', '/settings'];
 
 export function Layout() {
@@ -62,7 +62,7 @@ type Status = NonNullable<ReturnType<typeof useStatus>>;
 
 function StatusNote({ status: { pokerStars, imports } }: { status: Status }) {
   const [title, note] =
-    pokerStars === 'running' ? ['PokerStars is open', imports.queued > 0 ? `${plural(imports.queued, 'file')} waiting` : 'Imports are paused']
+    pokerStars === 'running' ? ['PokerStars is open', 'PokerVision is closing']
     : pokerStars === 'unknown' ? ['Checking for PokerStars', 'Imports are paused']
     : imports.processing ? ['Importing', fileName(imports.processing)]
     : imports.watchError ? ['Monitoring problem', imports.watchError]
@@ -85,10 +85,10 @@ function Locked({ state }: { state: Status['pokerStars'] }) {
   return (
     <div className="mx-auto max-w-md pt-[22vh] text-center">
       <Lock className="mx-auto size-7 text-muted-foreground" />
-      <h1 className="mt-4 text-lg font-semibold">{state === 'running' ? 'Locked while PokerStars is open' : 'Checking whether PokerStars is open'}</h1>
+      <h1 className="mt-4 text-lg font-semibold">{state === 'running' ? 'Closing because PokerStars is open' : 'Checking whether PokerStars is open'}</h1>
       <p className="mt-2 text-muted-foreground">
         {state === 'running'
-          ? 'PokerVision is for review after you play. PokerStars does not allow hand analysis tools while its software is open, so your hands come back when you close it.'
+          ? 'PokerStars does not allow hand analysis tools to be open next to it. Start PokerVision again after you close PokerStars.'
           : 'Your hands appear once PokerVision has confirmed that PokerStars is closed. If this message stays, open the logs from the Imports page.'}
       </p>
     </div>
