@@ -1,0 +1,73 @@
+@import 'tailwindcss';
+
+/* A single dark theme: warm charcoal surfaces, one blue accent. */
+:root {
+  color-scheme: dark;
+  --background: #121413;
+  --card: #191b1a;
+  --popover: #202322;
+  --muted: #232625;
+  --border: #2d3130;
+  --foreground: #eceeed;
+  --muted-foreground: #9aa19e;
+  --primary: #338ced;
+  --primary-foreground: #0b1420;
+  --positive: #3fc457;
+  --negative: #f07173;
+  --warning: #fbb315;
+  --felt: #1c3a31;
+  --felt-edge: #2b5145;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-positive: var(--positive);
+  --color-negative: var(--negative);
+  --color-warning: var(--warning);
+  --color-felt: var(--felt);
+  --color-felt-edge: var(--felt-edge);
+  --font-sans: 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif;
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  * {
+    scrollbar-color: var(--border) transparent;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

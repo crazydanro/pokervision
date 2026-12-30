@@ -127,6 +127,7 @@ export function buildReplay(hand: ParsedHand): ReplayStep[] {
         break;
       case 'collect':
         for (const p of players) p.bet = 0;
+        player.allIn = false;
         pot -= action.amount;
         player.stack += action.amount;
         break;

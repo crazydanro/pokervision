@@ -53,7 +53,7 @@ beforeEach(() => {
 afterEach(async () => {
   await service.stop();
   db.$client.close();
-  rmSync(dir, { recursive: true, force: true });
+  rmSync(dir, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
 });
 
 describe('importing', () => {

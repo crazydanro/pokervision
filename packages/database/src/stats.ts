@@ -107,7 +107,7 @@ export function cashResultSeries(db: Db, filter: HandFilter, maxPoints = 400): R
       if ((i + 1) % step === 0 || i === list.length - 1) points.push({ hand: i + 1, playedAt: r.playedAt, net });
     });
     return { currency, hands: list.length, net, points };
-  });
+  }).sort((a, b) => b.hands - a.hands);
 }
 
 export const listCashGames = (db: Db) =>

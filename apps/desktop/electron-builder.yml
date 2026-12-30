@@ -1,0 +1,28 @@
+appId: app.pokervision.desktop
+productName: PokerVision
+directories:
+  output: release
+files:
+  - out/**
+  - package.json
+  - node_modules/better-sqlite3/lib/**
+  - node_modules/better-sqlite3/package.json
+  - node_modules/better-sqlite3/LICENSE
+  - node_modules/better-sqlite3/prebuilds/win32-x64.node
+  - '!**/*.map'
+asarUnpack:
+  - '**/*.node'
+# better-sqlite3 ships Node-API binaries that work in Electron as they are.
+npmRebuild: false
+electronLanguages: [en-US]
+win:
+  target: [nsis]
+  icon: build/icon.png
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  artifactName: PokerVision-Setup-${version}.${ext}
+  # Uninstalling never removes the user's hand database.
+  deleteAppDataOnUninstall: false
+publish: null

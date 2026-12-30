@@ -6,3 +6,4 @@ release/
 *.sqlite
 *.sqlite-*
 .env*
+screenshots/
