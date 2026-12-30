@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client"],
+    "paths": { "@/*": ["./apps/desktop/src/*"] }
+  },
+  "include": ["packages/*/src", "packages/*/drizzle.config.ts", "apps/desktop/electron", "apps/desktop/src", "apps/desktop/*.ts", "tests", "vitest.config.ts"]
+}

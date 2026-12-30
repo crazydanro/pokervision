@@ -1,0 +1,65 @@
+PokerStars Hand #240000000201: Tournament #3700000001, $2.50+$2.50+$0.50 USD Hold'em No Limit - Level IV (50/100) - 2026/11/10 20:03:00 ET
+Table '3700000001 12' 9-max Seat #9 is the button
+Seat 1: Alpha (3000 in chips, $2.50 bounty) 
+Seat 2: HeroRO (2500 in chips, $2.50 bounty) 
+Seat 5: Echo (400 in chips, $3.75 bounty) 
+Seat 9: India (5100 in chips, $2.50 bounty) is sitting out
+Alpha: posts the ante 10
+HeroRO: posts the ante 10
+Echo: posts the ante 10
+India: posts the ante 10
+Alpha: posts small blind 50
+HeroRO: posts big blind 100
+*** HOLE CARDS ***
+Dealt to HeroRO [Ac Ad]
+Echo: raises 290 to 390 and is all-in
+India: folds 
+Alpha: folds 
+HeroRO: calls 290
+*** FLOP *** [Kd 8c 3s]
+*** TURN *** [Kd 8c 3s] [Kh]
+*** RIVER *** [Kd 8c 3s Kh] [5d]
+*** SHOW DOWN ***
+HeroRO: shows [Ac Ad] (two pair, Aces and Kings)
+Echo: shows [Tc Th] (two pair, Kings and Tens)
+HeroRO collected 870 from pot
+HeroRO wins $1.87 for eliminating Echo and their own bounty increases by $1.88 to $4.38
+Echo finished the tournament in 48th place
+*** SUMMARY ***
+Total pot 870 | Rake 0 
+Board [Kd 8c 3s Kh 5d]
+Seat 1: Alpha (small blind) folded before Flop
+Seat 2: HeroRO (big blind) showed [Ac Ad] and won (870) with two pair, Aces and Kings
+Seat 5: Echo showed [Tc Th] and lost with two pair, Kings and Tens
+Seat 9: India (button) folded before Flop (didn't bet)
+
+
+
+PokerStars Hand #240000000202: Tournament #3700000001, $2.50+$2.50+$0.50 USD Hold'em No Limit - Level XX (1000/2000) - 2026/11/10 22:40:00 ET
+Table '3700000001 3' 9-max Seat #4 is the button
+Seat 2: HeroRO (20000 in chips, $4.38 bounty) 
+Seat 4: Delta (60000 in chips, $9 bounty) 
+HeroRO: posts the ante 250
+Delta: posts the ante 250
+Delta: posts small blind 1000
+HeroRO: posts big blind 2000
+*** HOLE CARDS ***
+Dealt to HeroRO [9c 9d]
+Delta: raises 57750 to 59750 and is all-in
+HeroRO: calls 17750 and is all-in
+Uncalled bet (40000) returned to Delta
+*** FLOP *** [Ah 8c 3s]
+*** TURN *** [Ah 8c 3s] [2h]
+*** RIVER *** [Ah 8c 3s 2h] [5d]
+*** SHOW DOWN ***
+HeroRO: shows [9c 9d] (a pair of Nines)
+Delta: shows [Ac 4c] (a pair of Aces)
+Delta collected 40000 from pot
+Delta wins the $2.19 bounty for eliminating HeroRO
+HeroRO finished the tournament in 2nd place and received $31.40.
+Delta wins the tournament and receives $44.10 - congratulations!
+*** SUMMARY ***
+Total pot 40000 | Rake 0 
+Board [Ah 8c 3s 2h 5d]
+Seat 2: HeroRO (big blind) showed [9c 9d] and lost with a pair of Nines
+Seat 4: Delta (button) (small blind) showed [Ac 4c] and won (40000) with a pair of Aces

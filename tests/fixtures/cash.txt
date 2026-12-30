@@ -1,0 +1,120 @@
+PokerStars Hand #240000000001:  Hold'em No Limit ($0.05/$0.10 USD) - 2026/11/10 20:00:00 ET
+Table 'Halley II' 6-max Seat #3 is the button
+Seat 1: Villain (One) ($10 in chips) 
+Seat 2: player: two ($12.35 in chips) 
+Seat 3: HeroRO ($10.15 in chips) 
+Seat 4: Small_4 ($9.95 in chips) 
+Seat 5: BigFive ($10 in chips) 
+Seat 6: Away6 ($7.20 in chips) is sitting out
+Small_4: posts small blind $0.05
+BigFive: posts big blind $0.10
+*** HOLE CARDS ***
+Dealt to HeroRO [As Kd]
+Villain (One): folds 
+player: two: raises $0.20 to $0.30
+HeroRO: raises $0.60 to $0.90
+Small_4: folds 
+BigFive: folds 
+player: two: calls $0.60
+*** FLOP *** [Ah 7c 2d]
+player: two: checks 
+HeroRO: bets $0.95
+player: two said, "nice hand: HeroRO: folds"
+player: two: calls $0.95
+*** TURN *** [Ah 7c 2d] [9s]
+player: two: checks 
+HeroRO: checks 
+*** RIVER *** [Ah 7c 2d 9s] [Kc]
+player: two: bets $1.50
+HeroRO: raises $2.50 to $4
+player: two: calls $2.50
+*** SHOW DOWN ***
+HeroRO: shows [As Kd] (two pair, Aces and Kings)
+player: two: mucks hand 
+HeroRO collected $11.30 from pot
+*** SUMMARY ***
+Total pot $11.85 | Rake $0.55 
+Board [Ah 7c 2d 9s Kc]
+Seat 1: Villain (One) folded before Flop (didn't bet)
+Seat 2: player: two mucked [Ad Qh]
+Seat 3: HeroRO (button) showed [As Kd] and won ($11.30) with two pair, Aces and Kings
+Seat 4: Small_4 (small blind) folded before Flop
+Seat 5: BigFive (big blind) folded before Flop
+
+
+
+PokerStars Hand #240000000002:  Hold'em No Limit ($0.05/$0.10 USD) - 2026/11/10 20:01:10 ET
+Table 'Halley II' 6-max Seat #4 is the button
+Seat 1: Villain (One) ($10 in chips) 
+Seat 3: HeroRO ($15.60 in chips) 
+Seat 4: Small_4 ($9.90 in chips) 
+Villain (One): posts small blind $0.05
+HeroRO: posts big blind $0.10
+*** HOLE CARDS ***
+Dealt to HeroRO [7h 2c]
+Small_4: folds 
+Villain (One): folds 
+Uncalled bet ($0.05) returned to HeroRO
+HeroRO collected $0.10 from pot
+HeroRO: doesn't show hand 
+*** SUMMARY ***
+Total pot $0.10 | Rake $0 
+Seat 1: Villain (One) (small blind) folded before Flop
+Seat 3: HeroRO (big blind) collected ($0.10)
+Seat 4: Small_4 (button) folded before Flop (didn't bet)
+
+
+
+PokerStars Hand #240000000003:  Hold'em No Limit ($0.10/$0.25 USD) - 2026/11/10 20:02:30 ET
+Table 'Donati' 6-max Seat #1 is the button
+Seat 1: ShortStack ($5 in chips) 
+Seat 2: MidStack ($10 in chips) 
+Seat 3: HeroRO ($30 in chips) 
+Seat 5: BigStack ($40 in chips) 
+MidStack: posts small blind $0.10
+HeroRO: posts big blind $0.25
+BigStack: posts small & big blinds $0.35
+*** HOLE CARDS ***
+Dealt to HeroRO [Qs Qh]
+BigStack: checks 
+ShortStack: raises $4.75 to $5 and is all-in
+MidStack: raises $5 to $10 and is all-in
+HeroRO: raises $20 to $30 and is all-in
+BigStack: calls $29.75
+*** FLOP *** [2c 3d 4h]
+*** TURN *** [2c 3d 4h] [8s]
+*** RIVER *** [2c 3d 4h 8s] [Tc]
+*** SHOW DOWN ***
+HeroRO: shows [Qs Qh] (a pair of Queens)
+BigStack: shows [Qd Qc] (a pair of Queens)
+HeroRO collected $20 from side pot-2 
+BigStack collected $20 from side pot-2 
+HeroRO collected $7.50 from side pot-1 
+BigStack collected $7.50 from side pot-1 
+MidStack: shows [Ad Js] (high card Ace)
+ShortStack: shows [Kh Ks] (a pair of Kings)
+ShortStack collected $18.10 from main pot
+*** SUMMARY ***
+Total pot $75.10 Main pot $18.10. Side pot-1 $15. Side pot-2 $40. | Rake $2 
+Board [2c 3d 4h 8s Tc]
+Seat 1: ShortStack (button) showed [Kh Ks] and won ($18.10) with a pair of Kings
+Seat 2: MidStack (small blind) showed [Ad Js] and lost with high card Ace
+Seat 3: HeroRO (big blind) showed [Qs Qh] and won ($27.50) with a pair of Queens
+Seat 5: BigStack showed [Qd Qc] and won ($27.50) with a pair of Queens
+
+
+
+PokerStars Hand #240000000004:  Hold'em No Limit ($0.05/$0.10 USD) - 2026/11/10 20:05:00 ET
+Table 'Halley II' 6-max Seat #1 is the button
+Seat 1: Villain (One) ($10 in chips) 
+Seat 4: Small_4 ($9.90 in chips) 
+Small_4: posts small blind $0.05
+Villain (One): posts big blind $0.10
+*** HOLE CARDS ***
+Small_4: folds 
+Uncalled bet ($0.05) returned to Villain (One)
+Villain (One) collected $0.10 from pot
+*** SUMMARY ***
+Total pot $0.10 | Rake $0 
+Seat 1: Villain (One) (button) collected ($0.10)
+Seat 4: Small_4 (small blind) folded before Flop

@@ -1,0 +1,29 @@
+this line does not belong to any hand
+
+PokerStars Hand #240000000301:  Omaha Pot Limit ($0.05/$0.10 USD) - 2026/11/10 20:00:00 ET
+Table 'Omaha' 6-max Seat #1 is the button
+
+PokerStars Hand #240000000302:  Hold'em No Limit ($0.05/$0.10 USD) - 2026/13/45 20:00:00 ET
+Table 'Bad time' 6-max Seat #1 is the button
+
+PokerStars Hand #240000000303:  Hold'em No Limit ($0.05/$0.10 USD) - 2026/11/10 20:00:00 ET
+Table 'Bad card' 6-max Seat #1 is the button
+Seat 1: HeroRO ($10 in chips) 
+Seat 2: Other ($10 in chips) 
+HeroRO: posts small blind $0.05
+Other: posts big blind $0.10
+*** HOLE CARDS ***
+Dealt to HeroRO [Xs Kd]
+HeroRO: folds 
+*** SUMMARY ***
+Total pot $0.10 | Rake $0 
+
+PokerStars Hand #240000000304:  Hold'em No Limit ($0.05/$0.10 USD) - 2026/11/10 20:00:00 ET
+Table 'Cut off' 6-max Seat #1 is the button
+Seat 1: HeroRO ($10 in chips) 
+Seat 2: Other ($10 in chips) 
+HeroRO: posts small blind $0.05
+Other: posts big blind $0.10
+*** HOLE CARDS ***
+Dealt to HeroRO [As Kd]
+HeroRO: raises $0.20 to

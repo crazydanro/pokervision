@@ -1,0 +1,35 @@
+PokerStars Zoom Hand #240000000101:  Hold'em No Limit (€0.25/€0.50) - 2026/10/25 2:30:00 CET [2026/10/24 20:30:00 ET]
+Table 'Aenea' 6-max Seat #1 is the button
+Seat 1: Łukasz★ (€50 in chips) 
+Seat 2: HeroRO (€50 in chips) 
+Seat 3: C.asper (€20 in chips) 
+HeroRO: posts small blind €0.25
+C.asper: posts big blind €0.50
+*** HOLE CARDS ***
+Dealt to HeroRO [Jh Jd]
+Łukasz★: folds 
+HeroRO: raises €1 to €1.50
+C.asper: raises €18.50 to €20 and is all-in
+HeroRO: calls €18.50
+*** FIRST FLOP *** [2c 5d 9h]
+*** FIRST TURN *** [2c 5d 9h] [Ks]
+*** FIRST RIVER *** [2c 5d 9h Ks] [3c]
+*** SECOND FLOP *** [Ac 5s 9d]
+*** SECOND TURN *** [Ac 5s 9d] [4s]
+*** SECOND RIVER *** [Ac 5s 9d 4s] [6h]
+*** FIRST SHOW DOWN ***
+HeroRO: shows [Jh Jd] (a pair of Jacks)
+C.asper: shows [Ah Qc] (high card Ace)
+HeroRO collected €19 from pot
+*** SECOND SHOW DOWN ***
+HeroRO: shows [Jh Jd] (a pair of Jacks)
+C.asper: shows [Ah Qc] (a pair of Aces)
+C.asper collected €19 from pot
+*** SUMMARY ***
+Total pot €40 | Rake €2 
+Hand was run twice
+FIRST Board [2c 5d 9h Ks 3c]
+SECOND Board [Ac 5s 9d 4s 6h]
+Seat 1: Łukasz★ (button) folded before Flop (didn't bet)
+Seat 2: HeroRO (small blind) showed [Jh Jd] and won (€19) with a pair of Jacks, and lost with a pair of Jacks
+Seat 3: C.asper (big blind) showed [Ah Qc] and lost with high card Ace, and won (€19) with a pair of Aces

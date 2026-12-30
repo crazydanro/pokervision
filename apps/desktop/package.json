@@ -1,0 +1,50 @@
+{
+  "name": "@pokervision/desktop",
+  "productName": "PokerVision",
+  "description": "Offline PokerStars hand history review",
+  "author": "Dan",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "out/main/index.js",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "package:win": "electron-vite build && electron-builder --win --x64"
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0"
+  },
+  "devDependencies": {
+    "@pokervision/database": "workspace:*",
+    "@pokervision/hand-history-parser": "workspace:*",
+    "@pokervision/import-pipeline": "workspace:*",
+    "@pokervision/poker-engine": "workspace:*",
+    "@pokervision/session-manager": "workspace:*",
+    "@pokervision/shared": "workspace:*",
+    "@pokervision/statistics": "workspace:*",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/react-query": "^5.109.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "chokidar": "^6.0.1",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "drizzle-orm": "^0.45.4",
+    "electron": "^45.8.3",
+    "electron-builder": "^26.18.0",
+    "electron-vite": "^6.0.0",
+    "lucide-react": "^1.97.0",
+    "playwright": "^1.66.1",
+    "radix-ui": "^1.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5",
+    "recharts": "^3.11.3",
+    "tailwind-merge": "^3.7.3",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6",
+    "zod": "^4.6.7"
+  }
+}
