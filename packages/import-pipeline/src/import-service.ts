@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import type { Stats } from 'node:fs';
 import { readFile, stat } from 'node:fs/promises';
 import { setImmediate as yieldToEventLoop } from 'node:timers/promises';
 import { watch, type FSWatcher } from 'chokidar';
@@ -106,8 +107,9 @@ export class ImportService {
     if (!dir) return;
 
     const { log } = this.deps;
-    const seen = (path: string, size: number, modifiedAt: number) => {
-      if (!enqueueFile(this.deps.db, { path, size, modifiedAt: Math.trunc(modifiedAt) })) return;
+    const seen = (path: string, stats?: Stats) => {
+      // On Windows chokidar passes BigInt stats, although its types say otherwise.
+      if (!stats || !enqueueFile(this.deps.db, { path, size: Number(stats.size), modifiedAt: Math.trunc(Number(stats.mtimeMs)) })) return;
       log.info(`Queued ${path}`);
       this.deps.onStatus();
       this.process();
@@ -117,8 +119,8 @@ export class ImportService {
       ignored: (path, stats) => stats?.isFile() === true && !/\.txt$/i.test(path),
     });
     this.watcher
-      .on('add', (path, stats) => stats && seen(path, stats.size, stats.mtimeMs))
-      .on('change', (path, stats) => stats && seen(path, stats.size, stats.mtimeMs))
+      .on('add', seen)
+      .on('change', seen)
       .on('error', (error) => {
         this.watchError = error instanceof Error ? error.message : String(error);
         log.error(`Monitoring problem: ${this.watchError}`);
