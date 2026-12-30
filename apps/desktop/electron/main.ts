@@ -34,6 +34,8 @@ function blockNetwork(): void {
     const { protocol, host } = new URL(details.url);
     callback({ cancel: /^(https?|wss?|ftp):$/.test(protocol) && host !== dev });
   });
+  // Chromium would otherwise download spelling dictionaries by itself.
+  session.defaultSession.setSpellCheckerEnabled(false);
   session.defaultSession.setPermissionRequestHandler((_contents, _permission, callback) => callback(false));
 }
 
@@ -153,6 +155,9 @@ async function main(): Promise<void> {
   await imports.start();
 }
 
+// Requests made by Chromium itself do not pass through the filter in blockNetwork, so no host name resolves either.
+app.commandLine.appendSwitch('host-resolver-rules', 'MAP * ~NOTFOUND, EXCLUDE localhost, EXCLUDE 127.0.0.1');
+app.commandLine.appendSwitch('disable-component-update');
 app.setAppUserModelId('app.pokervision.desktop');
 if (!app.requestSingleInstanceLock()) app.quit();
 else {
